@@ -7445,29 +7445,13 @@ main {
 </div>
 </div>
 </div>
-</div></section></section><section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_skip-execution celltag_py-widget">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-C++"><pre><span></span><span class="n">from</span><span class="w"> </span><span class="n">jupyterquiz</span><span class="w"> </span><span class="k">import</span><span class="w"> </span><span class="n">display_quiz</span>
-
-<span class="n">quiz_path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"questions/ch8/"</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
 </div><aside class="notes">
 <div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs celltag_skip-execution celltag_anim-widget">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-C++"><pre><span></span><span class="cp"># === DS08 animation loader. ===</span>
@@ -7951,7 +7935,7 @@ is a set of edges $e$ and vertices $v$ such that $e \subset E$ and $v \subset V$
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-C++"><pre><span></span><span class="n">display_quiz</span><span class="p">(</span><span class="n">quiz_path</span><span class="o">+</span><span class="s">"graph.json"</span><span class="p">,</span><span class="w"> </span><span class="n">max_width</span><span class="o">=</span><span class="mi">800</span><span class="p">)</span>
@@ -7967,8 +7951,8 @@ is a set of edges $e$ and vertices $v$ such that $e \subset E$ and $v \subset V$
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output" data-mime-type="text/html" tabindex="0">
-<div data-maxwidth="800" data-numquestions="1000000" data-preserveresponses="false" data-shuffleanswers="True" data-shufflequestions="False" id="XQPYrDqyjjjI" style="border-radius: 10px; text-align: left"><style>
-#XQPYrDqyjjjI {
+<div data-maxwidth="800" data-numquestions="1000000" data-preserveresponses="false" data-shuffleanswers="True" data-shufflequestions="False" id="ovzGTqlIvZMG" style="border-radius: 10px; text-align: left"><style>
+#ovzGTqlIvZMG {
    --jq-multiple-choice-bg: #392061;
    --jq-mc-button-bg: #fafafa;
    --jq-mc-button-border: #e0e0e0e0;
@@ -8196,10 +8180,10 @@ is a set of edges $e$ and vertices $v$ such that $e \subset E$ and $v \subset V$
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="bdcb68b1-e9c6-4f8d-b38f-e0ca0ad51236" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="bddb490c-13a0-486c-ae84-7cc215d35d9e" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('bdcb68b1-e9c6-4f8d-b38f-e0ca0ad51236');
-var questionsXQPYrDqyjjjI=[
+var element = document.getElementById('bddb490c-13a0-486c-ae84-7cc215d35d9e');
+var questionsovzGTqlIvZMG=[
 	{
         "question": "Regarding graph implementation methods, which of the following statements is true according to the materials?",
         "type": "multiple_choice",
@@ -9285,19 +9269,20 @@ function make_string(qa, outerqDiv, qDiv, aDiv, id) {
     });
 }
 /*
- * Handle asynchrony issues when re-running quizzes in Jupyter notebooks.
- * Ensures show_questions is called after the container div is in the DOM.
+ * Attempt to fetch questions JSON, with timeout and fallback to embedded data.
  */
-function try_show() {
-  if (document.getElementById("XQPYrDqyjjjI")) {
-    show_questions(questionsXQPYrDqyjjjI, XQPYrDqyjjjI);
-  } else {
-    setTimeout(try_show, 200);
-  }
-};
-// Invoke immediately
 {
-  try_show();
+  const controller = new AbortController();
+  const signal = controller.signal;
+  // Abort fetch after 5 seconds
+  setTimeout(() => controller.abort(), 5000);
+  fetch("https://raw.githubusercontent.com/phonchi/nsysu-math208/refs/heads/main/extra/questions/ch8/graph.json", { signal })
+    .then(response => response.json())
+    .then(json => show_questions(json, ovzGTqlIvZMG))
+    .catch(err => {
+      console.log("Fetch error or timeout", err);
+      show_questions(questionsovzGTqlIvZMG, ovzGTqlIvZMG);
+    });
 }
 }
 
@@ -9329,23 +9314,12 @@ function try_show() {
 <span class="w">        </span><span class="n">string</span><span class="w"> </span><span class="n">key</span><span class="p">;</span>
 <span class="w">        </span><span class="n">map</span><span class="o">&lt;</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">neighbors</span><span class="p">;</span><span class="w">   </span><span class="c1">// neighbor key -&gt; edge weight</span>
 <span class="w">        </span><span class="n">string</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"white"</span><span class="p">;</span><span class="w">       </span><span class="c1">// traversal state used by BFS/DFS</span>
+<span class="w">        </span><span class="c1">// INT_MAX means that this vertex has not been reached from the source.</span>
 <span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">distance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT_MAX</span><span class="p">;</span>
 <span class="w">        </span><span class="n">string</span><span class="w"> </span><span class="n">previous</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
 
 <span class="w">        </span><span class="n">Vertex</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
-<span class="w">        </span><span class="n">Vertex</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">getNeighbor</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">neighbors</span><span class="p">.</span><span class="n">count</span><span class="p">(</span><span class="n">other</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">neighbors</span><span class="p">[</span><span class="n">other</span><span class="p">];</span>
-<span class="w">            </span><span class="p">}</span>
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span><span class="w">   </span><span class="c1">// no such edge</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="n">setNeighbor</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">other</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">neighbors</span><span class="p">[</span><span class="n">other</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">weight</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Vertex</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">};</span>
 </pre></div>
 </div>
@@ -9358,7 +9332,7 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Each <code>Vertex</code> uses <code>map&lt;string, int&gt; neighbors</code> to associate a neighbor key with an edge weight. <code>setNeighbor(other, weight)</code> inserts or updates that mapping, and <code>getNeighbor(other)</code> retrieves the weight when the edge exists. The header <code>graph.hpp</code> used by the examples has the same members but leaves out these two convenience methods; its code reads and writes <code>neighbors</code> directly.</p>
+<p>Each <code>Vertex</code> uses <code>map&lt;string, int&gt; neighbors</code> to associate a neighbor key with an edge weight. The header <code>graph.hpp</code> used by the examples reads and writes <code>neighbors</code> directly.</p>
 </div>
 </div>
 </div>
@@ -9372,7 +9346,7 @@ function try_show() {
 <div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Graph</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">public</span><span class="o">:</span>
 <span class="w">        </span><span class="n">map</span><span class="o">&lt;</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">Vertex</span><span class="o">&gt;</span><span class="w"> </span><span class="n">vertices</span><span class="p">;</span>
-
+<span class="w">        </span><span class="c1">// Preserve an existing vertex and all of its edges/traversal state.</span>
 <span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">setVertex</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vertices</span><span class="p">.</span><span class="n">count</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">vertices</span><span class="p">.</span><span class="n">emplace</span><span class="p">(</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">Vertex</span><span class="p">(</span><span class="n">key</span><span class="p">));</span>
 <span class="w">        </span><span class="p">}</span>
@@ -9380,9 +9354,6 @@ function try_show() {
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vertices</span><span class="p">.</span><span class="n">count</span><span class="p">(</span><span class="n">fromVert</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">setVertex</span><span class="p">(</span><span class="n">fromVert</span><span class="p">);</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vertices</span><span class="p">.</span><span class="n">count</span><span class="p">(</span><span class="n">toVert</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">setVertex</span><span class="p">(</span><span class="n">toVert</span><span class="p">);</span>
 <span class="w">            </span><span class="n">vertices</span><span class="p">[</span><span class="n">fromVert</span><span class="p">].</span><span class="n">neighbors</span><span class="p">[</span><span class="n">toVert</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">weight</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="nf">contains</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">vertices</span><span class="p">.</span><span class="n">count</span><span class="p">(</span><span class="n">key</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="p">};</span>
 </pre></div>
@@ -9396,7 +9367,7 @@ function try_show() {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The <code>Graph</code> class also uses <code>map&lt;string, Vertex&gt; vertices</code> to map vertex keys to objects. C++ range-based loops iterate over its key/value pairs; <code>vertices.count(key)</code> tests membership; <code>graph.hpp</code> has no <code>contains()</code> and calls <code>vertices.count(key)</code> directly.</p>
+<p>The <code>Graph</code> class also uses <code>map&lt;string, Vertex&gt; vertices</code> to map vertex keys to objects. C++ range-based loops iterate over its key/value pairs; <code>vertices.count(key)</code> tests membership; <code>graph.hpp</code> calls <code>vertices.count(key)</code> directly.</p>
 </div>
 </div>
 </div>
@@ -9445,8 +9416,9 @@ function try_show() {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>Vertex(0) Vertex(1) Vertex(2) Vertex(3) Vertex(4) Vertex(5)</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Vertex(0) Vertex(1) Vertex(2) Vertex(3) Vertex(4) Vertex(5) 
+</pre>
 </div>
 </div>
 </div>
@@ -9497,8 +9469,9 @@ function try_show() {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>(0,1,5) (0,5,2) (1,2,4) (2,3,9) (3,4,7) (3,5,3) (4,0,1) (5,2,1) (5,4,8)</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>(0,1,5) (0,5,2) (1,2,4) (2,3,9) (3,4,7) (3,5,3) (4,0,1) (5,2,1) (5,4,8) 
+</pre>
 </div>
 </div>
 </div>
@@ -9665,7 +9638,7 @@ SAGE
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>For a small set of words that approach would work fine. However, let's suppose we have a list of <a href="https://wordsrated.com/tools/wordslists/4-letter-words/">5,110 words</a>. Roughly speaking, comparing one word to every other word on the list is an $O(n^2)$ algorithm. For 5,110 words, is more than 26 million comparisons!</p>
+<p>For a small set of words that approach would work fine. However, let's suppose we have a list of <a href="https://scrabble.collinsdictionary.com/word-lists/four-letter-words-in-scrabble/">5,110 words</a>. Roughly speaking, comparing one word to every other word on the list is an $O(n^2)$ algorithm. For 5,110 words, is more than 26 million comparisons!</p>
 </div>
 </div>
 </div>
@@ -9709,7 +9682,7 @@ SAGE
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The reusable implementation used by the executable examples is split between <code>pythonds3/cppds/graph.hpp</code> (data structure) and <code>pythonds3/cppds/graph_algos.hpp</code> (algorithms). The longer <code>graphs/adjacency_graph.cpp</code> file is retained as a standalone reference listing.</p>
+<p>The reusable implementation used by the executable examples is split between <code>pythonds3/cppds/graph.hpp</code> (data structure) and <code>pythonds3/cppds/graph_algos.hpp</code> (algorithms).</p>
 </div>
 </div>
 </div>
@@ -10089,13 +10062,14 @@ SAGE
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>sage-&gt;page-&gt;pale-&gt;pall-&gt;poll-&gt;pool-&gt;fool</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>sage-&gt;page-&gt;pale-&gt;pall-&gt;poll-&gt;pool-&gt;fool
+</pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -10128,18 +10102,19 @@ SAGE
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>cool(1) fail(2) fall(3) foil(1) fool(0) foul(1) page(5) pale(4) pall(3) pole(3) poll(2) pool(1) pope(4) sage(6) sale(5)</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>cool(1) fail(2) fall(3) foil(1) fool(0) foul(1) page(5) pale(4) pall(3) pole(3) poll(2) pool(1) pope(4) sage(6) sale(5) 
+</pre>
 </div>
 </div>
 </div>
 </div>
-</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_skip-execution celltag_anim-widget">
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell celltag_skip-execution celltag_anim-widget">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-C++"><pre><span></span><span class="n">load_anim</span><span class="p">(</span><span class="s">"bfs"</span><span class="p">)</span>
@@ -11487,7 +11462,7 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The upper bound on the number of possible legal tours for an $8 \times 8$ chessboard is known to be <a href="https://en.wikipedia.org/wiki/Knight%27s_tour">$10^{35}$</a>; however, there are even more possible dead ends.</p>
+<p>The number of distinct directed knight's tours on an $8 \times 8$ chessboard is approximately <a href="https://en.wikipedia.org/wiki/Knight%27s_tour">$1.96 \times 10^{16}$</a>; however, a brute-force search may explore an enormous number of unsuccessful partial paths before finding a valid tour.</p>
 </div>
 </div>
 </div>
@@ -11705,18 +11680,7 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>We will look at two algorithms that implement DFS. The first algorithm we will look at specifically solves the knight's tour problem by explicitly <strong>forbidding a node to be visited more than once.</strong></p>
-</div>
-</div>
-</div>
-</div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The second implementation is more general, but allows nodes to be visited more than once as the tree is constructed. The second version is used in subsequent sections to develop additional graph algorithms.</p>
+<p>We will look at two algorithms that implement DFS. The first algorithm solves the knight's tour problem using DFS with backtracking. <strong>It prevents a vertex from being visited more than once along the same path but allows it to be revisited when exploring alternative paths.</strong> In contrast, the general DFS algorithm visits each vertex at most once throughout the entire search.</p>
 </div>
 </div>
 </div>
@@ -11960,12 +11924,13 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>0   5  14  11  20</p>
-<p>15  10  19   6  13</p>
-<p>4   1  12  21  18</p>
-<p>9  16  23   2   7</p>
-<p>24   3   8  17  22</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>   0   5  14  11  20
+  15  10  19   6  13
+   4   1  12  21  18
+   9  16  23   2   7
+  24   3   8  17  22
+</pre>
 </div>
 </div>
 </div>
@@ -11992,7 +11957,7 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -12003,7 +11968,7 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -12287,15 +12252,16 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>0   3  40  19  38   5  42  21</p>
-<p>33  18   1   4  41  20  37   6</p>
-<p>2  51  34  39  36  55  22  43</p>
-<p>17  32  49  62  53  44   7  56</p>
-<p>50  13  52  35  48  57  54  23</p>
-<p>31  16  61  58  63  26  45   8</p>
-<p>12  59  14  29  10  47  24  27</p>
-<p>15  30  11  60  25  28   9  46</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>   0   3  40  19  38   5  42  21
+  33  18   1   4  41  20  37   6
+   2  51  34  39  36  55  22  43
+  17  32  49  62  53  44   7  56
+  50  13  52  35  48  57  54  23
+  31  16  61  58  63  26  45   8
+  12  59  14  29  10  47  24  27
+  15  30  11  60  25  28   9  46
+</pre>
 </div>
 </div>
 </div>
@@ -12727,14 +12693,15 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>Key| Discover| Closing| Previous</p>
-<p>A|        1|      12|</p>
-<p>B|        2|      11|        A</p>
-<p>C|        3|       4|        B</p>
-<p>D|        5|      10|        B</p>
-<p>E|        6|       9|        D</p>
-<p>F|        7|       8|        E</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre> Key| Discover| Closing| Previous
+   A|        1|      12|         
+   B|        2|      11|        A
+   C|        3|       4|        B
+   D|        5|      10|        B
+   E|        6|       9|        D
+   F|        7|       8|        E
+</pre>
 </div>
 </div>
 </div>
@@ -14261,9 +14228,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="cebb5edd-ec9a-4c6f-b25a-29c6e34c8541" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="d77634f6-1379-452f-a14c-3f509f74bd8d" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('cebb5edd-ec9a-4c6f-b25a-29c6e34c8541');
+var element = document.getElementById('d77634f6-1379-452f-a14c-3f509f74bd8d');
 var questionsojRUMAkFetxM=[
     {
         "question": "What is the primary structural difference in how Breadth-First Search (BFS) and Depth-First Search (DFS) track the next vertex to explore?",
@@ -15780,9 +15747,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="b9850a71-3877-4ac7-b25a-7c385f91a5e4" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f0f01f0c-4bc0-43cc-91a9-4eb3bfdcc28e" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('b9850a71-3877-4ac7-b25a-7c385f91a5e4');
+var element = document.getElementById('f0f01f0c-4bc0-43cc-91a9-4eb3bfdcc28e');
 var questionspCjFPdANXSdC=[
 	{
         "question": "Why is Breadth-First Search (BFS) guaranteed to find the shortest path in an unweighted graph?",
@@ -17124,13 +17091,14 @@ function try_show() {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>u: 0 ()</p>
-<p>v: 2 (u)</p>
-<p>w: 3 (y)</p>
-<p>x: 1 (u)</p>
-<p>y: 2 (x)</p>
-<p>z: 3 (y)</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>u: 0 ()
+v: 2 (u)
+w: 3 (y)
+x: 1 (u)
+y: 2 (x)
+z: 3 (y)
+</pre>
 </div>
 </div>
 </div>
@@ -17181,8 +17149,9 @@ function try_show() {
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>u x y z</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>u x y z 
+</pre>
 </div>
 </div>
 </div>
@@ -18738,9 +18707,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="fcbab6b7-ebc0-4a97-954d-61ec2d77866e" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="32aca8ed-ece3-4cad-971e-63fd1ed75495" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('fcbab6b7-ebc0-4a97-954d-61ec2d77866e');
+var element = document.getElementById('32aca8ed-ece3-4cad-971e-63fd1ed75495');
 var questionsTGVCpdnkOgxR=[
 	{
         "question": "Which of the following is a known limitation or characteristic of Dijkstra's algorithm?",
@@ -21451,8 +21420,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-OutputArea-output" data-mime-type="text/markdown" tabindex="0">
-<p>MST edges: (A,B) (B,C) (B,D) (D,E) (E,F) (F,G)</p>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>MST edges: (A,B) (B,C) (B,D) (D,E) (E,F) (F,G) 
+</pre>
 </div>
 </div>
 </div>
@@ -21718,9 +21688,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="fdc21c61-1f7a-42f8-8123-a308d4aef4ad" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="da0964b6-8bc6-4057-9edd-3b4ad8a50bb7" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('fdc21c61-1f7a-42f8-8123-a308d4aef4ad');
+var element = document.getElementById('da0964b6-8bc6-4057-9edd-3b4ad8a50bb7');
 var questionsMpMQQkMPOjAL=[
   {
     "question": "In Prim's algorithm for finding a Minimum Spanning Tree (MST), what defines a safe edge?",
@@ -23253,9 +23223,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="e5553953-37ac-4da7-b7ef-18ceff9b312c" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="314a712a-6a51-4977-a9c5-8797a21a1a7b" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('e5553953-37ac-4da7-b7ef-18ceff9b312c');
+var element = document.getElementById('314a712a-6a51-4977-a9c5-8797a21a1a7b');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
