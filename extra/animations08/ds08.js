@@ -851,7 +851,7 @@
         const mstEdges = [];
         let total = 0;
         sortPq();
-        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 key 為 ∞` });
+        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 distance 為 ∞` });
 
         while (pq.length > 0) {
           sortPq();
@@ -866,11 +866,11 @@
             mstEdges.push([prev[u], u, d]);
             total += d;
           }
-          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (key=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
+          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (distance=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
 
           for (const { to: vv, w: weight } of adj[u]) {
             const newD = weight;
-            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 key(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
+            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 distance(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
             if (!inTree[vv] && newD < dist[vv]) {
               dist[vv] = newD; prev[vv] = u;
               pq.push([newD, vv]);

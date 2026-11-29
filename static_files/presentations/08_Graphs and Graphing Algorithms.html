@@ -8180,9 +8180,9 @@ is a set of edges $e$ and vertices $v$ such that $e \subset E$ and $v \subset V$
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="bddb490c-13a0-486c-ae84-7cc215d35d9e" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="a362be2b-bef6-4fc4-bcab-d34ede174a5b" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('bddb490c-13a0-486c-ae84-7cc215d35d9e');
+var element = document.getElementById('a362be2b-bef6-4fc4-bcab-d34ede174a5b');
 var questionsovzGTqlIvZMG=[
 	{
         "question": "Regarding graph implementation methods, which of the following statements is true according to the materials?",
@@ -11212,7 +11212,7 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         const mstEdges = [];
         let total = 0;
         sortPq();
-        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 key 為 ∞` });
+        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 distance 為 ∞` });
 
         while (pq.length &gt; 0) {
           sortPq();
@@ -11227,11 +11227,11 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
             mstEdges.push([prev[u], u, d]);
             total += d;
           }
-          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (key=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
+          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (distance=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
 
           for (const { to: vv, w: weight } of adj[u]) {
             const newD = weight;
-            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 key(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
+            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 distance(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
             if (!inTree[vv] &amp;&amp; newD &lt; dist[vv]) {
               dist[vv] = newD; prev[vv] = u;
               pq.push([newD, vv]);
@@ -12111,7 +12111,7 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><code>orderByAvail()</code> orders candidate neighbor keys by their number of remaining white neighbors. Trying the least constrained count first is Warnsdorff's rule and makes the $8\times8$ case practical, without changing the exponential worst-case guarantee.</p>
+<p><code>orderByAvail()</code> orders candidate neighbor keys by their number of remaining white neighbors. Trying the most constrained candidate first, the one with the fewest onward moves, is Warnsdorff's rule and makes the $8\times8$ case practical, without changing the exponential worst-case guarantee.</p>
 </div>
 </div>
 </div>
@@ -13812,7 +13812,7 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         const mstEdges = [];
         let total = 0;
         sortPq();
-        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 key 為 ∞` });
+        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 distance 為 ∞` });
 
         while (pq.length &gt; 0) {
           sortPq();
@@ -13827,11 +13827,11 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
             mstEdges.push([prev[u], u, d]);
             total += d;
           }
-          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (key=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
+          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (distance=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
 
           for (const { to: vv, w: weight } of adj[u]) {
             const newD = weight;
-            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 key(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
+            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 distance(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
             if (!inTree[vv] &amp;&amp; newD &lt; dist[vv]) {
               dist[vv] = newD; prev[vv] = u;
               pq.push([newD, vv]);
@@ -14228,9 +14228,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="d77634f6-1379-452f-a14c-3f509f74bd8d" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="a9b2569d-e07a-4df7-a821-fb09e376c80f" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('d77634f6-1379-452f-a14c-3f509f74bd8d');
+var element = document.getElementById('a9b2569d-e07a-4df7-a821-fb09e376c80f');
 var questionsojRUMAkFetxM=[
     {
         "question": "What is the primary structural difference in how Breadth-First Search (BFS) and Depth-First Search (DFS) track the next vertex to explore?",
@@ -15747,9 +15747,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="f0f01f0c-4bc0-43cc-91a9-4eb3bfdcc28e" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="7af40743-d791-4ffc-9c5f-781d7035c868" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('f0f01f0c-4bc0-43cc-91a9-4eb3bfdcc28e');
+var element = document.getElementById('7af40743-d791-4ffc-9c5f-781d7035c868');
 var questionspCjFPdANXSdC=[
 	{
         "question": "Why is Breadth-First Search (BFS) guaranteed to find the shortest path in an unweighted graph?",
@@ -18291,7 +18291,7 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         const mstEdges = [];
         let total = 0;
         sortPq();
-        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 key 為 ∞` });
+        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 distance 為 ∞` });
 
         while (pq.length &gt; 0) {
           sortPq();
@@ -18306,11 +18306,11 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
             mstEdges.push([prev[u], u, d]);
             total += d;
           }
-          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (key=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
+          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (distance=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
 
           for (const { to: vv, w: weight } of adj[u]) {
             const newD = weight;
-            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 key(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
+            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 distance(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
             if (!inTree[vv] &amp;&amp; newD &lt; dist[vv]) {
               dist[vv] = newD; prev[vv] = u;
               pq.push([newD, vv]);
@@ -18707,9 +18707,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="32aca8ed-ece3-4cad-971e-63fd1ed75495" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="18edc76c-fa5b-4959-99d8-237786f23a49" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('32aca8ed-ece3-4cad-971e-63fd1ed75495');
+var element = document.getElementById('18edc76c-fa5b-4959-99d8-237786f23a49');
 var questionsTGVCpdnkOgxR=[
 	{
         "question": "Which of the following is a known limitation or characteristic of Dijkstra's algorithm?",
@@ -21160,7 +21160,7 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         const mstEdges = [];
         let total = 0;
         sortPq();
-        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 key 為 ∞` });
+        steps.push({ kind:'init', codeLine:6, current:null, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`初始化 lazy PQ：只加入起點 ${start}:0；其餘 distance 為 ∞` });
 
         while (pq.length &gt; 0) {
           sortPq();
@@ -21175,11 +21175,11 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
             mstEdges.push([prev[u], u, d]);
             total += d;
           }
-          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (key=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
+          steps.push({ kind:'add', codeLine:8, current:u, pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`從 PQ 取出 ${u} (distance=${d})，加入 MST。${prev[u] ? `加入邊 ${prev[u]}—${u} (weight=${d})` : '（起點，無邊加入）'}` });
 
           for (const { to: vv, w: weight } of adj[u]) {
             const newD = weight;
-            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 key(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
+            steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:snapPq(), dist:{...dist}, prev:{...prev}, inTree:{...inTree}, mstEdges:[...mstEdges], total, msg:`檢查 cut edge ${u}—${vv}：weight=${weight}，目前 distance(${vv})=${isFinite(dist[vv]) ? dist[vv] : '∞'}` });
             if (!inTree[vv] &amp;&amp; newD &lt; dist[vv]) {
               dist[vv] = newD; prev[vv] = u;
               pq.push([newD, vv]);
@@ -21688,9 +21688,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="da0964b6-8bc6-4057-9edd-3b4ad8a50bb7" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="42e10b4b-fbdf-4478-8ddd-26fe47cf5a4e" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('da0964b6-8bc6-4057-9edd-3b4ad8a50bb7');
+var element = document.getElementById('42e10b4b-fbdf-4478-8ddd-26fe47cf5a4e');
 var questionsMpMQQkMPOjAL=[
   {
     "question": "In Prim's algorithm for finding a Minimum Spanning Tree (MST), what defines a safe edge?",
@@ -23223,9 +23223,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="314a712a-6a51-4977-a9c5-8797a21a1a7b" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="bc60552a-13c1-4e3b-a6e6-76d98c998d67" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('314a712a-6a51-4977-a9c5-8797a21a1a7b');
+var element = document.getElementById('bc60552a-13c1-4e3b-a6e6-76d98c998d67');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events
