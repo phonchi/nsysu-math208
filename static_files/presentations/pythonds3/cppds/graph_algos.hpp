@@ -218,15 +218,17 @@ void dijkstra(Graph& g, string startKey) {
             }
         }
     }
+    set<string> visited;   // vertices whose distance is final
     g.vertices[startKey].distance = 0;
     pq.push({0, startKey});
     while (!pq.empty()) {
         pair<int, string> top = pq.top();
         pq.pop();
-        int distance = top.first;
         string currentKey = top.second;
-        if (distance > g.vertices[currentKey].distance) continue;
+        if (visited.count(currentKey)) continue;   // already finalized: a stale entry
+        visited.insert(currentKey);
         for (auto& n : g.vertices[currentKey].neighbors) {
+            if (visited.count(n.first)) continue;   // a final distance never changes
             int newDistance = g.vertices[currentKey].distance + n.second;
             if (newDistance < g.vertices[n.first].distance) {
                 g.vertices[n.first].distance = newDistance;
