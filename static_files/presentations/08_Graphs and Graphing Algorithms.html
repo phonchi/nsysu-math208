@@ -8180,9 +8180,9 @@ is a set of edges $e$ and vertices $v$ such that $e \subset E$ and $v \subset V$
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="4cfd0230-f71f-4278-8e4c-18c711e1c08f" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="36b4dfd4-e45e-4d08-9a57-cbd65fbe4446" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('4cfd0230-f71f-4278-8e4c-18c711e1c08f');
+var element = document.getElementById('36b4dfd4-e45e-4d08-9a57-cbd65fbe4446');
 var questionsovzGTqlIvZMG=[
 	{
         "question": "Regarding graph implementation methods, which of the following statements is true according to the materials?",
@@ -11050,7 +11050,8 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         const dist = {}, prev = {}, visited = {};
         for (const v of verts) { dist[v] = Infinity; prev[v] = null; visited[v] = false; }
         dist[start] = 0;
-        // Lazy priority queue: push improvements; stale entries are skipped on pop.
+        // Lazy priority queue with a visited set: the first pop finalizes a vertex;
+        // later (stale) entries for it are skipped, and relaxation skips final vertices.
         let pq = [[0, start]];
         const sortPq = () =&gt; pq.sort((a,b) =&gt; a[0] - b[0] || (a[1] &lt; b[1] ? -1 : a[1] &gt; b[1] ? 1 : 0));
         const snapshotTree = () =&gt; verts.filter(vv =&gt; prev[vv]).map(vv =&gt; [prev[vv], vv]);
@@ -11061,15 +11062,19 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         while (pq.length &gt; 0) {
           sortPq();
           const [d, u] = pq.shift();
-          if (d &gt; dist[u]) {
+          if (visited[u]) {
 
-            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，目前最佳距離已是 ${dist[u]}`, treeEdges: snapshotTree() });
+            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，${u} 已在 visited 裡，距離 ${dist[u]} 已確定`, treeEdges: snapshotTree() });
             continue;
           }
           visited[u] = true;
 
-          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，標記為 visited`, treeEdges: snapshotTree() });
+          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，加入 visited（距離確定）`, treeEdges: snapshotTree() });
           for (const { to: vv, w: weight } of adj[u]) {
+            if (visited[vv]) {
+              steps.push({ kind:'skip', codeLine:10, current:u, neighbor:vv, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`${vv} 已在 visited 裡，距離 ${dist[vv]} 已確定，跳過邊 ${u}—${vv}`, treeEdges: snapshotTree() });
+              continue;
+            }
             const newD = dist[u] + weight;
             steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`鬆弛邊 ${u}—${vv}：new_d = ${d} + ${weight} = ${newD}，目前 d(${vv}) = ${isFinite(dist[vv]) ? dist[vv] : '∞'}`, treeEdges: snapshotTree() });
             if (newD &lt; dist[vv]) {
@@ -13650,7 +13655,8 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         const dist = {}, prev = {}, visited = {};
         for (const v of verts) { dist[v] = Infinity; prev[v] = null; visited[v] = false; }
         dist[start] = 0;
-        // Lazy priority queue: push improvements; stale entries are skipped on pop.
+        // Lazy priority queue with a visited set: the first pop finalizes a vertex;
+        // later (stale) entries for it are skipped, and relaxation skips final vertices.
         let pq = [[0, start]];
         const sortPq = () =&gt; pq.sort((a,b) =&gt; a[0] - b[0] || (a[1] &lt; b[1] ? -1 : a[1] &gt; b[1] ? 1 : 0));
         const snapshotTree = () =&gt; verts.filter(vv =&gt; prev[vv]).map(vv =&gt; [prev[vv], vv]);
@@ -13661,15 +13667,19 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         while (pq.length &gt; 0) {
           sortPq();
           const [d, u] = pq.shift();
-          if (d &gt; dist[u]) {
+          if (visited[u]) {
 
-            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，目前最佳距離已是 ${dist[u]}`, treeEdges: snapshotTree() });
+            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，${u} 已在 visited 裡，距離 ${dist[u]} 已確定`, treeEdges: snapshotTree() });
             continue;
           }
           visited[u] = true;
 
-          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，標記為 visited`, treeEdges: snapshotTree() });
+          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，加入 visited（距離確定）`, treeEdges: snapshotTree() });
           for (const { to: vv, w: weight } of adj[u]) {
+            if (visited[vv]) {
+              steps.push({ kind:'skip', codeLine:10, current:u, neighbor:vv, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`${vv} 已在 visited 裡，距離 ${dist[vv]} 已確定，跳過邊 ${u}—${vv}`, treeEdges: snapshotTree() });
+              continue;
+            }
             const newD = dist[u] + weight;
             steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`鬆弛邊 ${u}—${vv}：new_d = ${d} + ${weight} = ${newD}，目前 d(${vv}) = ${isFinite(dist[vv]) ? dist[vv] : '∞'}`, treeEdges: snapshotTree() });
             if (newD &lt; dist[vv]) {
@@ -14228,9 +14238,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="aa14cf1d-0c13-4d06-bc6a-5c02e20b7548" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="9cf94135-d4e9-4b8c-95b8-490bb1db0a79" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('aa14cf1d-0c13-4d06-bc6a-5c02e20b7548');
+var element = document.getElementById('9cf94135-d4e9-4b8c-95b8-490bb1db0a79');
 var questionsojRUMAkFetxM=[
     {
         "question": "What is the primary structural difference in how Breadth-First Search (BFS) and Depth-First Search (DFS) track the next vertex to explore?",
@@ -15736,9 +15746,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="e255e3cf-a873-489a-99e8-43b58f8d148a" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="076a0726-f8d2-499a-ab2f-90abb6ed0bb7" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('e255e3cf-a873-489a-99e8-43b58f8d148a');
+var element = document.getElementById('076a0726-f8d2-499a-ab2f-90abb6ed0bb7');
 var questionspCjFPdANXSdC=[
 	{
         "question": "Why is Breadth-First Search (BFS) guaranteed to find the shortest path in an unweighted graph?",
@@ -18155,7 +18165,8 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         const dist = {}, prev = {}, visited = {};
         for (const v of verts) { dist[v] = Infinity; prev[v] = null; visited[v] = false; }
         dist[start] = 0;
-        // Lazy priority queue: push improvements; stale entries are skipped on pop.
+        // Lazy priority queue with a visited set: the first pop finalizes a vertex;
+        // later (stale) entries for it are skipped, and relaxation skips final vertices.
         let pq = [[0, start]];
         const sortPq = () =&gt; pq.sort((a,b) =&gt; a[0] - b[0] || (a[1] &lt; b[1] ? -1 : a[1] &gt; b[1] ? 1 : 0));
         const snapshotTree = () =&gt; verts.filter(vv =&gt; prev[vv]).map(vv =&gt; [prev[vv], vv]);
@@ -18166,15 +18177,19 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         while (pq.length &gt; 0) {
           sortPq();
           const [d, u] = pq.shift();
-          if (d &gt; dist[u]) {
+          if (visited[u]) {
 
-            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，目前最佳距離已是 ${dist[u]}`, treeEdges: snapshotTree() });
+            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，${u} 已在 visited 裡，距離 ${dist[u]} 已確定`, treeEdges: snapshotTree() });
             continue;
           }
           visited[u] = true;
 
-          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，標記為 visited`, treeEdges: snapshotTree() });
+          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，加入 visited（距離確定）`, treeEdges: snapshotTree() });
           for (const { to: vv, w: weight } of adj[u]) {
+            if (visited[vv]) {
+              steps.push({ kind:'skip', codeLine:10, current:u, neighbor:vv, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`${vv} 已在 visited 裡，距離 ${dist[vv]} 已確定，跳過邊 ${u}—${vv}`, treeEdges: snapshotTree() });
+              continue;
+            }
             const newD = dist[u] + weight;
             steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`鬆弛邊 ${u}—${vv}：new_d = ${d} + ${weight} = ${newD}，目前 d(${vv}) = ${isFinite(dist[vv]) ? dist[vv] : '∞'}`, treeEdges: snapshotTree() });
             if (newD &lt; dist[vv]) {
@@ -18733,9 +18748,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="37930678-0116-4e68-8fe1-a027cd6cc6da" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="ec7ba124-7214-4573-ab26-e869d8c618df" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('37930678-0116-4e68-8fe1-a027cd6cc6da');
+var element = document.getElementById('ec7ba124-7214-4573-ab26-e869d8c618df');
 var questionsTGVCpdnkOgxR=[
 	{
         "question": "Which of the following is a known limitation or characteristic of Dijkstra's algorithm?",
@@ -21024,7 +21039,8 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         const dist = {}, prev = {}, visited = {};
         for (const v of verts) { dist[v] = Infinity; prev[v] = null; visited[v] = false; }
         dist[start] = 0;
-        // Lazy priority queue: push improvements; stale entries are skipped on pop.
+        // Lazy priority queue with a visited set: the first pop finalizes a vertex;
+        // later (stale) entries for it are skipped, and relaxation skips final vertices.
         let pq = [[0, start]];
         const sortPq = () =&gt; pq.sort((a,b) =&gt; a[0] - b[0] || (a[1] &lt; b[1] ? -1 : a[1] &gt; b[1] ? 1 : 0));
         const snapshotTree = () =&gt; verts.filter(vv =&gt; prev[vv]).map(vv =&gt; [prev[vv], vv]);
@@ -21035,15 +21051,19 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
         while (pq.length &gt; 0) {
           sortPq();
           const [d, u] = pq.shift();
-          if (d &gt; dist[u]) {
+          if (visited[u]) {
 
-            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，目前最佳距離已是 ${dist[u]}`, treeEdges: snapshotTree() });
+            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，${u} 已在 visited 裡，距離 ${dist[u]} 已確定`, treeEdges: snapshotTree() });
             continue;
           }
           visited[u] = true;
 
-          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，標記為 visited`, treeEdges: snapshotTree() });
+          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，加入 visited（距離確定）`, treeEdges: snapshotTree() });
           for (const { to: vv, w: weight } of adj[u]) {
+            if (visited[vv]) {
+              steps.push({ kind:'skip', codeLine:10, current:u, neighbor:vv, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`${vv} 已在 visited 裡，距離 ${dist[vv]} 已確定，跳過邊 ${u}—${vv}`, treeEdges: snapshotTree() });
+              continue;
+            }
             const newD = dist[u] + weight;
             steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`鬆弛邊 ${u}—${vv}：new_d = ${d} + ${weight} = ${newD}，目前 d(${vv}) = ${isFinite(dist[vv]) ? dist[vv] : '∞'}`, treeEdges: snapshotTree() });
             if (newD &lt; dist[vv]) {
@@ -21714,9 +21734,9 @@ body.rise-enabled .ds08-anim .topsort-result{min-height:28px;padding:.28rem .5re
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="e41e90e4-e2dd-4d54-bb23-2226cbf8faf4" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="29ad3e99-8632-497a-bdfe-63722fbfa8df" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('e41e90e4-e2dd-4d54-bb23-2226cbf8faf4');
+var element = document.getElementById('29ad3e99-8632-497a-bdfe-63722fbfa8df');
 var questionsMpMQQkMPOjAL=[
   {
     "question": "In Prim's algorithm for finding a Minimum Spanning Tree (MST), what defines a safe edge?",
@@ -23249,9 +23269,9 @@ function try_show() {
 </div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="18236553-1b49-4d46-80b2-a974733e1096" tabindex="0">
+<div class="jp-RenderedJavaScript jp-OutputArea-output" data-mime-type="application/javascript" id="7576dd42-d7a6-4d49-9670-1ec924aba8b3" tabindex="0">
 <script type="text/javascript">
-var element = document.getElementById('18236553-1b49-4d46-80b2-a974733e1096');
+var element = document.getElementById('7576dd42-d7a6-4d49-9670-1ec924aba8b3');
 /*!
  * swiped-events.js - v1.1.4
  * Pure JavaScript swipe events

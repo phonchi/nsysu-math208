@@ -689,7 +689,8 @@
         const dist = {}, prev = {}, visited = {};
         for (const v of verts) { dist[v] = Infinity; prev[v] = null; visited[v] = false; }
         dist[start] = 0;
-        // Lazy priority queue: push improvements; stale entries are skipped on pop.
+        // Lazy priority queue with a visited set: the first pop finalizes a vertex;
+        // later (stale) entries for it are skipped, and relaxation skips final vertices.
         let pq = [[0, start]];
         const sortPq = () => pq.sort((a,b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0));
         const snapshotTree = () => verts.filter(vv => prev[vv]).map(vv => [prev[vv], vv]);
@@ -700,15 +701,19 @@
         while (pq.length > 0) {
           sortPq();
           const [d, u] = pq.shift();
-          if (d > dist[u]) {
+          if (visited[u]) {
 
-            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，目前最佳距離已是 ${dist[u]}`, treeEdges: snapshotTree() });
+            steps.push({ kind:'stale', codeLine:8, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`跳過 stale entry：${u}:${d}，${u} 已在 visited 裡，距離 ${dist[u]} 已確定`, treeEdges: snapshotTree() });
             continue;
           }
           visited[u] = true;
 
-          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，標記為 visited`, treeEdges: snapshotTree() });
+          steps.push({ kind:'pop', codeLine:7, current:u, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`從 PQ 取出最小：${u} (distance = ${d})，加入 visited（距離確定）`, treeEdges: snapshotTree() });
           for (const { to: vv, w: weight } of adj[u]) {
+            if (visited[vv]) {
+              steps.push({ kind:'skip', codeLine:10, current:u, neighbor:vv, pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`${vv} 已在 visited 裡，距離 ${dist[vv]} 已確定，跳過邊 ${u}—${vv}`, treeEdges: snapshotTree() });
+              continue;
+            }
             const newD = dist[u] + weight;
             steps.push({ kind:'relax-check', codeLine:11, current:u, neighbor:vv, edge:[u,vv], pq:[...pq], dist:{...dist}, prev:{...prev}, visited:{...visited}, msg:`鬆弛邊 ${u}—${vv}：new_d = ${d} + ${weight} = ${newD}，目前 d(${vv}) = ${isFinite(dist[vv]) ? dist[vv] : '∞'}`, treeEdges: snapshotTree() });
             if (newD < dist[vv]) {
