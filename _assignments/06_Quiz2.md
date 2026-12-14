@@ -3,6 +3,7 @@ type: assignment
 date: 2026-12-02
 title: 'Take home quiz #2'
 attachment: /static_files/assignments/Quiz2_2026.pdf
+solutions: /static_files/assignments/Quiz2_2026_sol.pdf
 due_event:
     type: due
     date: 2026-12-14T18:00:00
